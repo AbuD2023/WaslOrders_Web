@@ -66,11 +66,10 @@ dotnet run --project src/WaslOrders.Web/WaslOrders.Web.csproj
 
 ## النشر المجاني (بدون دفع أي مبلغ)
 المشروع مجهّز بملفي `Dockerfile` و`render.yaml` للنشر المباشر على **Render.com** (خطة Free) بعد رفع المشروع على GitHub:
-1. ارفع المجلد إلى مستودع GitHub عام (أو شاركه مع `bedouin7`).
-2. في [Render.com](https://render.com) اختر **New → Web Service** واربط المستودع (سيكتشف `Dockerfile` تلقائياً، اختر الخطة **Free** ثم **Create Web Service**).
-3. بديل مجاني آخر لـ ASP.NET Core بدون بطاقة ائتمان: **MonsterASP.NET** (رفع ناتج `dotnet publish src/WaslOrders.Web/WaslOrders.Web.csproj -c Release`).
+1. في [Render.com](https://render.com) اختر **New → Web Service** واربط المستودع (سيكتشف `Dockerfile` تلقائياً، اختر الخطة **Free** ثم **Create Web Service**).
+2. بديل مجاني آخر لـ ASP.NET Core بدون بطاقة ائتمان: **MonsterASP.NET** (رفع ناتج `dotnet publish src/WaslOrders.Web/WaslOrders.Web.csproj -c Release`).
 
 ---
 
-## قرار تقني اتخذته ولماذا (جاهز لخانة التسليم — 3 أسطر)
+## قرار تقني اتخذته ولماذا
 اعتمدت فصل المشروع إلى أربع طبقات مستقلة في الحلّ (`Domain / Application / Infrastructure / Web MVC`) لضمان عزل منطق الأعمال ومصدر البيانات عن الواجهات، مع تمرير الطلبات عبر نقطة `/api/orders` بشكل غير متزامن لتظهر حالات التحميل والخطأ وزر «إعادة المحاولة» بوضوح دون حجب الصفحة، وتنفيذ البحث الفوري باسم الزبون (مع تطبيع الحروف العربية) والترتيب حسب التاريخ أو المبلغ على المتصفح، وبتصميم Mobile-First يحوّل الجدول إلى بطاقات مريحة على الجوال لأن أغلب موظفي «وصّل» يعملون منه.

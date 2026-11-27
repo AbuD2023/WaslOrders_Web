@@ -1,0 +1,117 @@
+@{
+    ViewData["Title"] = "صفحة طلبات «وصّل»";
+}
+
+<header class="top-header">
+    <div class="top-header__inner">
+        <div class="brand">
+            <span class="brand__mark" aria-hidden="true">و</span>
+            <div>
+                <h1 class="brand__title">طلبات «وصّل» للتوصيل</h1>
+                <p class="brand__subtitle">لوحة متابعة طلبات الزبائن — صنعاء</p>
+            </div>
+        </div>
+        <div class="header-meta" id="ordersCountBadge" aria-live="polite"></div>
+    </div>
+</header>
+
+<main class="page-shell">
+    <section class="controls-bar" aria-label="البحث والترتيب">
+        <div class="search-field">
+            <label class="sr-only" for="customerSearchInput">البحث باسم الزبون</label>
+            <svg class="search-field__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"
+                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <input id="customerSearchInput"
+                   type="search"
+                   class="search-field__input"
+                   placeholder="ابحث باسم الزبون..."
+                   autocomplete="off" />
+            <button id="clearSearchBtn"
+                    type="button"
+                    class="search-field__clear"
+                    aria-label="مسح البحث"
+                    hidden>
+                ×
+            </button>
+        </div>
+
+        <div class="sort-controls" role="group" aria-label="ترتيب الطلبات">
+            <button id="sortByDateBtn"
+                    type="button"
+                    class="sort-btn sort-btn--active"
+                    data-sort-field="date"
+                    aria-pressed="true">
+                <span class="sort-btn__label">التاريخ</span>
+                <span class="sort-btn__dir" id="sortDateDirLabel">الأحدث</span>
+            </button>
+            <button id="sortByAmountBtn"
+                    type="button"
+                    class="sort-btn"
+                    data-sort-field="amount"
+                    aria-pressed="false">
+                <span class="sort-btn__label">المبلغ</span>
+                <span class="sort-btn__dir" id="sortAmountDirLabel">الأعلى</span>
+            </button>
+        </div>
+    </section>
+
+    <section id="loadingState" class="state-section" aria-live="polite">
+        <div class="loading-banner">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>جاري تحميل طلبات «وصّل»...</span>
+        </div>
+        <div class="skeleton-list" aria-hidden="true">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+        </div>
+    </section>
+
+    <section id="errorState" class="state-card state-card--error" role="alert" hidden>
+        <div class="state-card__icon" aria-hidden="true">!</div>
+        <h2 class="state-card__title">تعذّر تحميل الطلبات</h2>
+        <p id="errorMessage" class="state-card__text">
+            حدث خطأ أثناء الاتصال بمصدر البيانات. يرجى المحاولة مرة أخرى.
+        </p>
+        <button id="retryBtn" type="button" class="btn btn--primary">
+            إعادة المحاولة
+        </button>
+    </section>
+
+    <section id="emptyState" class="state-card" aria-live="polite" hidden>
+        <div class="state-card__icon state-card__icon--muted" aria-hidden="true">؟</div>
+        <h2 class="state-card__title">لا توجد نتائج مطابقة</h2>
+        <p id="emptyMessage" class="state-card__text">
+            لم يتم العثور على طلبات مطابقة لاسم الزبون المدخل.
+        </p>
+        <button id="resetEmptySearchBtn" type="button" class="btn btn--secondary">
+            عرض جميع الطلبات
+        </button>
+    </section>
+
+    <section id="ordersContent" class="orders-content" hidden>
+        <div class="table-wrapper" aria-label="جدول الطلبات">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th scope="col">رقم الطلب</th>
+                        <th scope="col">اسم الزبون</th>
+                        <th scope="col">المبلغ</th>
+                        <th scope="col">التاريخ</th>
+                        <th scope="col">الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+            </table>
+        </div>
+
+        <div id="ordersCardsList" class="orders-cards" aria-label="قائمة الطلبات"></div>
+    </section>
+</main>
+
+@section Scripts {
+    <script type="module" src="~/js/orders-app.js" asp-append-version="true"></script>
+}
